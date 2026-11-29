@@ -1,0 +1,23 @@
+:root{--cafe:#7a4a1e;--crema:#fbf7f1;--linea:#e6d9c8;--rojo:#b3261e;--verde:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;background:var(--crema);color:#2a2018}
+.barra{background:var(--cafe);color:#fff;padding:12px 20px;display:flex;gap:20px;align-items:center}
+.barra a{color:#fff;text-decoration:none}.logo{font-weight:700;font-size:20px}
+.contenedor{max-width:920px;margin:0 auto;padding:16px}
+h1{color:var(--cafe)}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input,select{padding:9px;border:1px solid var(--linea);border-radius:6px;font-size:16px;width:100%}
+.fila input{width:auto;flex:1;min-width:160px}
+button,.boton{background:var(--cafe);color:#fff;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;text-decoration:none;font-size:16px;display:inline-block}
+.secundario{background:#8b7d6e}.peligro{background:var(--rojo)}
+.formulario{display:grid;gap:12px;max-width:460px}
+.formulario label{display:grid;gap:4px;font-weight:700}
+.tabla-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border-bottom:1px solid var(--linea);padding:9px;text-align:left}
+th{background:#f1e8da;color:var(--cafe)}
+.ok{color:var(--verde);font-weight:700}.bajo{color:var(--rojo);font-weight:700}
+.mensaje{background:#e8f3e8;border:1px solid #b9d9bb;padding:10px;border-radius:6px}
+.alerta{background:#fdecea;border:1px solid #f1b8b3;padding:10px;border-radius:6px}.alerta.sin{background:#eef6ee;border-color:#cfe5d0}
+.errores{background:#fdecea;border:1px solid #f1b8b3;padding:10px 10px 10px 28px;border-radius:6px;color:#8c1d18}
+.pie{text-align:center;color:#6b5a4a;padding:20px;font-size:14px}
