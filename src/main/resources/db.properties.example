@@ -1,0 +1,5 @@
+# Copiar como db.properties (en src/main/resources) y ajustar. Ese archivo NO se sube a Git.
+db.url=jdbc:mysql://localhost:3306/taskwood?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+db.user=root
+db.password=
+# Solo si usa otro motor (ejemplo MariaDB): db.driver=org.mariadb.jdbc.Driver

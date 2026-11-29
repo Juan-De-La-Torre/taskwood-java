@@ -1,0 +1,10 @@
+target/
+*.class
+*.war
+db.properties
+.idea/
+*.iml
+nbproject/private/
+.settings/
+.classpath
+.project
