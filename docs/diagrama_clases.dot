@@ -1,0 +1,11 @@
+digraph G { rankdir=TB; fontname="Arial"; node [shape=record, fontname="Arial", fontsize=11, style=filled, fillcolor="#FBF3E8", color="#7A4A1E"]; edge [fontname="Arial", fontsize=10, color="#7A4A1E"];
+Producto [label="{Producto|- id: int\l- nombre: String\l- categoria: String\l- stock: int\l- minimo: int\l|+ isStockBajo(): boolean\l}"];
+ProductoDAO [label="{ProductoDAO|+ listar(buscar): List\l+ obtener(id): Producto\l+ insertar(p): int\l+ actualizar(p): boolean\l+ eliminar(id): boolean\l}", fillcolor="#EAF5E8"];
+ProductoServlet [label="{ProductoServlet «HttpServlet»|# doGet(req, resp)\l# doPost(req, resp)\l- guardar() / listar()\l}", fillcolor="#E8F0FB"];
+ValidadorProducto [label="{ValidadorProducto|+ esValido(): boolean\l+ getErrores(): List\l+ getProducto(): Producto\l+ id(texto): int «static»\l}", fillcolor="#F5E8F0"];
+ConexionBD [label="{ConexionBD|+ obtener(): Connection «static»\l}", fillcolor="#EAF5E8"];
+JSP [label="{Vistas JSP|productos.jsp\lregistrar.jsp\leditar.jsp\leliminar.jsp\lerror.jsp\l}", fillcolor="#FFFBE6"];
+ProductoServlet -> ProductoDAO [label="usa"]; ProductoServlet -> ValidadorProducto [label="valida con"];
+ProductoDAO -> ConexionBD; ProductoDAO -> Producto [label="crea"]; ValidadorProducto -> Producto [label="construye"];
+ProductoServlet -> JSP [label="forward", style=dashed];
+}
