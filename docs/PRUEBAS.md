@@ -1,41 +1,60 @@
 # Informe de pruebas - Modulo web de inventario (GA7-220501096-AA2-EV02)
 
-**Entorno de prueba:** Linux, JDK 21, Apache Tomcat 10.1, MariaDB 10.11 (motor compatible con MySQL),
-despliegue del WAR con el mismo codigo del proyecto. Las pruebas se hicieron con `curl` enviando formularios
-GET y POST reales al servlet y verificando el resultado en la base de datos.
+**Entorno de prueba:** Linux, JDK 21, Apache Tomcat 10.1.61, MariaDB 10.11 (compatible con MySQL). El codigo se compilo con `javac`,
+se desplego como aplicacion web en Tomcat y se probo con peticiones HTTP reales (GET y POST) al servlet, verificando cada resultado
+directamente en la base de datos. El script esta en `docs/pruebas_curl.sh` y su salida sin editar en `docs/resultado_pruebas.txt`.
 
-**Resultado: 25 de 25 pruebas aprobadas.**
+**Resultado: 28 de 28 pruebas aprobadas.**
 
-| # | Prueba | Esperado | Obtenido | Resultado |
-|---|--------|----------|----------|-----------|
-| 1 | GET /productos lista | 200 | 200 (5 filas HTML) | Aprobada |
-| 2 | GET buscar=MDF filtra | 200 | 200 (2 coincidencia) | Aprobada |
-| 3 | GET formulario de registro | 200 | 200 (1 form POST) | Aprobada |
-| 4 | POST registrar valido (redirige) | 302 | 302 | Aprobada |
-| 5 | Mensaje de registro mostrado una vez | 200 | 200 (1) | Aprobada |
-| 6 | Fila guardada en la BD | Silla comedor | Silla comedor | Aprobada |
-| 7 | POST registrar invalido vuelve al formulario | 200 | 200 (1 errores mostrados) | Aprobada |
-| 8 | Dato invalido NO se guardo | 0 | 0 | Aprobada |
-| 9 | GET formulario de edicion | 200 | 200 (1 precargado) | Aprobada |
-| 10 | POST actualizar valido | 302 | 302 | Aprobada |
-| 11 | Cambio guardado (stock 2) | 2 | 2 | Aprobada |
-| 12 | Stock bajo se marca en la lista | 200 | 200 (3 filas con stock bajo) | Aprobada |
-| 13 | Editar id inexistente redirige | 302 | 302 | Aprobada |
-| 14 | Editar id no numerico redirige | 302 | 302 | Aprobada |
-| 15 | GET pantalla de confirmacion | 200 | 200 | Aprobada |
-| 16 | GET con accion=eliminar NO borra | 200 | 200 (filas: 1) | Aprobada |
-| 17 | POST eliminar | 302 | 302 | Aprobada |
-| 18 | Fila eliminada de la BD | 0 | 0 | Aprobada |
-| 19 | POST accion no valida | 400 | 400 | Aprobada |
-| 20 | XSS: el script se escapa al mostrarse | 0 | 0 (escapado: 1) | Aprobada |
-| 21 | Inyeccion SQL en buscar no devuelve todo | 200 | 200 (0 celdas; consulta preparada) | Aprobada |
-| 22 | Tildes y ñ se guardan bien (UTF-8) | Caracteres ñandú | bytes UTF-8 correctos (C3B1, C3BA) y la pagina muestra "ñandú" | Aprobada |
-| 23 | Raiz / redirige a /productos | 302 | 302 | Aprobada |
-| 24 | Ruta inexistente muestra pagina de error | 404 | 404 | Aprobada |
-| 25 | JSP en WEB-INF no accesibles directamente | 404 | 404 | Aprobada |
+| # | Grupo | Prueba | Esperado | Obtenido | Resultado |
+|---|-------|--------|----------|----------|-----------|
+| 1 | P01 Listar | codigo HTTP | 200 | 200 | Aprobada |
+| 2 | P01 Listar | filas en BD | 4 | 4 | Aprobada |
+| 3 | P02 Registrar Valido | redireccion PRG | 302 | 302 | Aprobada |
+| 4 | P02 Registrar Valido | mensaje flash | 1 | 1 | Aprobada |
+| 5 | P02 Registrar Valido | fila guardada en BD | 1 | 1 | Aprobada |
+| 6 | P03 Validacion | vuelve al formulario | 200 | 200 | Aprobada |
+| 7 | P03 Validacion | errores mostrados (4 validaciones) | 4 | 4 | Aprobada |
+| 8 | P03 Validacion | BD sin cambios | 5 | 5 | Aprobada |
+| 9 | P04 Buscar | coincidencias 'tablero' | 1 | 1 | Aprobada |
+| 10 | P04 Buscar | no coincide con otros | 0 | 0 | Aprobada |
+| 11 | P05 Editar | formulario precargado | 1 | 1 | Aprobada |
+| 12 | P06 Actualizar | redireccion | 302 | 302 | Aprobada |
+| 13 | P06 Actualizar | mensaje flash | 1 | 1 | Aprobada |
+| 14 | P06 Actualizar | BD actualizada | Lija grano 220|7 | Lija grano 220|7 | Aprobada |
+| 15 | P06 Actualizar | alerta de stock bajo (Tablero 4<5, Colchon 3<=3, Lija 7<10) | 3 | 3 | Aprobada |
+| 16 | P07 Eliminar Seguro | pantalla de confirmacion (GET) | 200 | 200 | Aprobada |
+| 17 | P07 Eliminar Seguro | GET accion=eliminar NO borra | 1 | 1 | Aprobada |
+| 18 | P07 Eliminar Seguro | POST eliminar redirige | 302 | 302 | Aprobada |
+| 19 | P07 Eliminar Seguro | mensaje flash | 1 | 1 | Aprobada |
+| 20 | P07 Eliminar Seguro | fila eliminada en BD | 0 | 0 | Aprobada |
+| 21 | P08 Errores Y Seguridad | id inexistente -> redirige | 302 | 302 | Aprobada |
+| 22 | P08 Errores Y Seguridad | id no numerico -> redirige | 302 | 302 | Aprobada |
+| 23 | P08 Errores Y Seguridad | accion POST invalida -> 400 | 400 | 400 | Aprobada |
+| 24 | P08 Errores Y Seguridad | SQL injection en buscar no rompe (200) | 200 | 200 | Aprobada |
+| 25 | P08 Errores Y Seguridad | SQL injection no devuelve todo | 0 | 0 | Aprobada |
+| 26 | P08 Errores Y Seguridad | XSS escapado en el listado | 0 | 0 | Aprobada |
+| 27 | P08 Errores Y Seguridad | XSS guardado como texto escapado | 1 | 1 | Aprobada |
+| 28 | P08 Errores Y Seguridad | JSP no accesibles directo (WEB-INF) | 404 | 404 | Aprobada |
+
+## Evidencia visual (carpeta `capturas/`)
+| Captura | Muestra |
+|---|---|
+| 01_listado.png | Listado con alerta de stock bajo |
+| 02_registrar.png / 03_registro_exitoso.png | Formulario de registro y mensaje de exito |
+| 04_validacion.png | Errores de validacion (nombre vacio, stock no numerico, minimo negativo) |
+| 05_editar.png / 06_actualizado.png | Edicion y mensaje de actualizacion |
+| 07_confirmar_eliminar.png / 08_eliminado.png | Confirmacion y eliminacion por POST |
+| 09_busqueda.png | Busqueda por nombre (GET) |
+| 10_tomcat.png | Registro de Tomcat con la aplicacion desplegada |
+
+## Errores encontrados durante las pruebas (y como se resolvieron)
+| Problema | Causa | Solucion |
+|---|---|---|
+| HTTP 500 en `/productos` al primer arranque | MariaDB no escuchaba por TCP (puerto 3306), solo por socket local | Iniciar el servidor con red habilitada. La app mostro `error.jsp` en vez de caerse, y el detalle quedo en el log de Tomcat. |
+| Una prueba fallo al inicio por un valor esperado mal calculado | El script esperaba 2 productos con stock bajo, pero tras editar la Lija (7 < 10) correctamente eran 3 | Se corrigio la expectativa; el comportamiento de la app era el correcto. |
 
 ## Notas
-- Las pruebas se ejecutaron con MariaDB, no con MySQL: el driver cambia (`org.mariadb.jdbc.Driver`) pero el SQL y el codigo del proyecto son los mismos.
-  Con MySQL se usa `mysql-connector-j` (ya declarado en el `pom.xml`).
-- La compilacion con Maven no se pudo ejecutar en el entorno de prueba (sin acceso a Maven Central): las clases se compilaron con `javac` y el WAR se armo a mano con las mismas piezas.
-- Falta registrar las **capturas de pantalla** del navegador (ver `capturas/LEEME.txt`).
+- Las pruebas se ejecutaron con MariaDB: el driver cambia (`org.mariadb.jdbc.Driver`, URL `jdbc:mariadb://`) pero el SQL y el codigo son los mismos. Con MySQL se usa `mysql-connector-j`, ya declarado en el `pom.xml`.
+- Maven no se pudo usar en el entorno de prueba (sin acceso a Maven Central): el WAR se armo con `javac` y las mismas dependencias.
+- El usuario de la base de datos de las pruebas fue uno dedicado con permisos solo de SELECT, INSERT, UPDATE y DELETE (no `root`).
